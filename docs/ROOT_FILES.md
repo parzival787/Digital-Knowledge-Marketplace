@@ -26,14 +26,6 @@ Project documentation for ENGINEERING PLAN. Treat dated plans and old status not
 
 Project documentation for FEATURE COVERAGE. Treat dated plans and old status notes as historical unless confirmed by current code/deployment.
 
-## [FINAL_STATUS.md](../FINAL_STATUS.md)
-
-Project documentation for FINAL STATUS. Treat dated plans and old status notes as historical unless confirmed by current code/deployment.
-
-## [HUMAN_ACTION_REQUIRED.md](../HUMAN_ACTION_REQUIRED.md)
-
-Project documentation for HUMAN ACTION REQUIRED. Treat dated plans and old status notes as historical unless confirmed by current code/deployment.
-
 ## [MASTER_TODO.md](../MASTER_TODO.md)
 
 Project documentation for MASTER TODO. Treat dated plans and old status notes as historical unless confirmed by current code/deployment.
@@ -90,26 +82,3 @@ Recorded test and verification history, including failures and evidence boundari
 
 Project documentation for UI SEARCH SCORING VERIFICATION. Treat dated plans and old status notes as historical unless confirmed by current code/deployment.
 
-## [acceptance_results.json](../acceptance_results.json)
-
-Saved consolidated command outcomes from a past acceptance run; not a fresh test execution for this handbook.
-
-## [migration_inventory.json](../migration_inventory.json)
-
-Structured migration inventory configuration/evidence. Its existence alone is not live-state proof.
-
-## [restore_drill_evidence.json](../restore_drill_evidence.json)
-
-Saved local database restore comparison; external IPFS and independent key-backup recovery were not tested.
-
-## [sandbox-deployment-addresses.example.json](../sandbox-deployment-addresses.example.json)
-
-Structured sandbox deployment addresses.example configuration/evidence. Its existence alone is not live-state proof.
-
-## [sandbox-deployment-addresses.json](../sandbox-deployment-addresses.json)
-
-Structured sandbox deployment addresses configuration/evidence. Its existence alone is not live-state proof.
-
-## [amoy-test-wallet-funding.json](../amoy-test-wallet-funding.json)
-
-Public testnet POL transfer receipt retained as a sanitized transaction record.
