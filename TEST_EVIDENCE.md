@@ -4,7 +4,7 @@
 
 ## Latest Amoy acceptance record — 2026-10-12
 
-- Consolidated acceptance_results.json: 82 backend tests, 15 frontend regressions,
+- Consolidated acceptance run: 82 backend tests, 15 frontend regressions,
   production frontend build, 129 contract tests and contract typecheck passed.
 - Additional canonical-sale eligibility test passed: correct seller/token/positive
   proceeds, changed block and rejected mismatches. This test is included in the 82-test run.
@@ -41,7 +41,7 @@ Everything below records earlier milestones and is superseded by this section.
 
 - Latest consolidated run: **68 backend tests**, **12 frontend regressions**,
   production frontend build, **128 contract tests**, and contract typecheck all
-  passed. acceptance_results.json records all five zero exit codes.
+  passed. The consolidated run recorded zero exit codes for all five checks.
 - Direct current/legacy positions test passed: wallet scope, block-pinned license,
   listing/auction/refund reads, pagination and wrong-registry rejection.
 - Legacy download and review tests now exercise current-false/old-true entitlement
