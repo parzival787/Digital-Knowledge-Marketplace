@@ -12,7 +12,7 @@ and concurrent session checks pass. Local tests do not prove production capacity
 No Solidity source changed; previous Slither evidence remains unchanged. Existing
 restore drill covers its original 12 tables, not a fresh drill of newly added
 funding tables. Human content-key backup/RPC rotation and production audit/custody
-remain separate. Review HUMAN_ACTION_REQUIRED.md before enabling signing.
+remain separate. Hosted signing requires a separate deployment and key-management review.
 
 # Local demo security evidence — 2026-10-11
 
@@ -75,7 +75,7 @@ role, separate operator login, external key custody and access-log redaction.
 Streamed pg_dump into a new disposable local database, then compared all 12 public
 tables by row count and content digest: all matched. No row contents, credentials
 or unencrypted dump file were printed/saved. Removed the disposable database.
-See restore_drill_evidence.json. This verifies PostgreSQL restoration only;
+This verifies PostgreSQL restoration only;
 independent CONTENT_MASTER_KEY custody and IPFS object recovery remain separate.
 
 ## Remaining acceptance boundaries
