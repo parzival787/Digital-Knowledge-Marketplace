@@ -3,7 +3,6 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 from services.payments.market_profiles import market_profile, parse_units
-from verify_transak_token import verify
 
 
 class MarketProfileTests(unittest.TestCase):
@@ -30,7 +29,7 @@ class MarketProfileTests(unittest.TestCase):
         token.functions.name.return_value.call.return_value = "Test token"
         w3 = SimpleNamespace(eth=Mock(chain_id=80002, block_number=100))
         w3.eth.get_code.return_value = b"code"
-        for decimals, symbol in [(6, "MockUSDC"), (18, "TRNSK")]:
+        for decimals, symbol in [(6, "MockUSDC"), (18, "ExampleToken")]:
             w3.eth.contract.side_effect = [market, token, splitter]
             token.functions.decimals.return_value.call.return_value = decimals
             token.functions.symbol.return_value.call.return_value = symbol
@@ -39,14 +38,6 @@ class MarketProfileTests(unittest.TestCase):
             token.functions.decimals.return_value.call.assert_called_with(block_identifier=99)
         w3.eth.chain_id = 1
         with self.assertRaises(ValueError): market_profile(w3, address, registry, current)
-
-    def test_verification_rejects_wrong_chain_and_missing_code(self):
-        w3 = SimpleNamespace(eth=Mock(chain_id=1))
-        with self.assertRaises(ValueError): verify(w3)
-        w3.eth.chain_id, w3.eth.block_number = 80002, 100
-        w3.eth.get_code.return_value = b""
-        with self.assertRaises(ValueError): verify(w3)
-        w3.eth.send_raw_transaction.assert_not_called()
 
     def test_persisted_legacy_and_new_amounts_do_not_reinterpret_units(self):
         from services.payments.settlement import order_amount

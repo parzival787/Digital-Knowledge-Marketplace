@@ -1,31 +1,27 @@
-# DKM checklist — 2026-10-12
+# DKM demo checklist
 
-## Implemented and locally tested
+## Source scope
 
-- [x] Welcome/auth isolation; existing encrypted upload/mint/link/search/download/review.
-- [x] Current/legacy marketplace and auctions; old licenses/refunds preserved.
-- [x] Generic payment profiles and exact 6/18-decimal units.
-- [x] Seller-confirmed sandbox listing/reserve prices; reference USDC stays separate.
-- [x] Transak runtime methods/quotes/fees, bound BUY and independent delivery checks.
-- [x] Sale-bound SELL, conflict/restart handling and provider/chain distinction.
-- [x] Razorpay test-mode prefunded settlement, durable idempotency/recovery.
-- [x] Audit-only registry integration, separate recorder and canonical evidence.
-- [x] Adaptive persisted historical indexing; incomplete range labelled honestly.
-- [x] Guarded Amoy deployment preparation, inventory and rollback procedure.
-- [x] Required QAOA/VQC simulator reports retained without rerunning.
+- [x] Keep the current app payment path wallet-based.
+- [x] Remove the unused third-party on-ramp integration and its provider-specific
+  UI, tests, deployment scripts, and documentation from the proposed GitHub change.
+- [x] Preserve direct MockUSDC purchases, MetaMask signing, auctions, deployed
+  contract addresses, and buyer entitlements.
+- [ ] Review and approve the cleanup pull request before merging.
 
-## Human approval/configuration and subsequent engineering
+## Live demo work for the project owner
 
-- [ ] Explicitly approve the three Amoy sandbox contracts; provide PUBLIC role addresses.
-- [ ] Prepare final role-specific gas plan; approve/fund test POL and sandbox tokens.
-- [ ] Deploy approved contracts, verify manifest, activate both current/legacy configs.
-- [ ] Configure separate local settlement/recorder keys and bounded token allowance.
-- [ ] Run and document S/B1/B2 wallet, provider, access, auction and audit acceptance.
-- [ ] Configure Google OAuth if it must be demonstrated.
-- [ ] Physically secure content-key backup and rotate any exposed external RPC key.
-- [ ] Improve historical RPC only if complete lifetime history is required.
-- [ ] Capture final screenshots/receipts and update completion evidence.
+- [ ] Start PostgreSQL/Docker, backend, and frontend locally.
+- [ ] Confirm MetaMask is on Polygon Amoy (80002).
+- [ ] Confirm test POL for gas and the active marketplace's exact MockUSDC balance.
+- [ ] Demonstrate mint/list/purchase/download with separate test accounts.
+- [ ] Demonstrate that a non-buyer cannot download the protected asset.
+- [ ] Demonstrate auction bidding and the contract-supported close/refund flow.
+- [ ] Save sanitized screenshots and public transaction hashes; mark unrun steps
+  honestly.
 
-See HUMAN_ACTION_REQUIRED.md for exact steps. Production/mainnet/real FX,
-universal crypto, hosting, independent audit and managed custody are not local
-demo completion claims.
+## Outside the current demo
+
+Fiat checkout, UPI/card collection, currency conversion, seller fiat payouts,
+mainnet deployment, and production custody/compliance remain future work. Do not
+claim these are implemented or tested.

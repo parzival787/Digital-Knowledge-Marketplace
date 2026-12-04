@@ -16,11 +16,12 @@ Main asset interface: listing/cancel, quotes, token balance/allowance checks, pu
 
 Main entry points: `licenseName`, `formatUSDC`, `AssetCard`, `handleViewDetails`, `handleApprove`, `handleList`, `handleBuy`.
 
-### [AssetFunding.tsx](AssetFunding.tsx)
+### [Web2Checkout.tsx](Web2Checkout.tsx)
 
-Supporting AssetFunding module. Its directly extracted symbols and references below identify its concrete scope.
+Legacy hosted-checkout component; it is not part of the active wallet-based
+marketplace payment flow.
 
-Main entry points: `AssetFunding`, `run`.
+Main entry points: `Window`, `request`, `Web2Checkout`, `checkout`, `refresh`.
 
 ### [AuctionPanel.tsx](AuctionPanel.tsx)
 
@@ -52,12 +53,6 @@ Displays verified route availability and prevents unsupported payment promises.
 
 Main entry points: `PaymentCapabilities`.
 
-### [PayoutHistory.tsx](PayoutHistory.tsx)
-
-Supporting PayoutHistory module. Its directly extracted symbols and references below identify its concrete scope.
-
-Main entry points: `PayoutHistory`, `load`, `refresh`.
-
 ### [Positions.tsx](Positions.tsx)
 
 Wallet-specific positions and actions based on backend/on-chain reads.
@@ -87,33 +82,3 @@ Main entry points: `ReviewHistory`.
 Read/write review interface with backend entitlement enforcement.
 
 Main entry points: `Reviews`.
-
-### [SalePayout.tsx](SalePayout.tsx)
-
-Supporting SalePayout module. Its directly extracted symbols and references below identify its concrete scope.
-
-Main entry points: `SalePayout`, `act`.
-
-### [SellerPayout.tsx](SellerPayout.tsx)
-
-Supporting SellerPayout module. Its directly extracted symbols and references below identify its concrete scope.
-
-Main entry points: `SellerPayout`, `save`.
-
-### [TransakFunding.tsx](TransakFunding.tsx)
-
-Supporting TransakFunding module. Its directly extracted symbols and references below identify its concrete scope.
-
-Main entry points: `TransakFunding`, `start`.
-
-### [TransakOrders.tsx](TransakOrders.tsx)
-
-Supporting TransakOrders module. Its directly extracted symbols and references below identify its concrete scope.
-
-Main entry points: `TransakOrders`, `load`, `refresh`.
-
-### [Web2Checkout.tsx](Web2Checkout.tsx)
-
-Supporting Web2Checkout module. Its directly extracted symbols and references below identify its concrete scope.
-
-Main entry points: `Window`, `request`, `Web2Checkout`, `checkout`, `refresh`.

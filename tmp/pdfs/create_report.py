@@ -31,10 +31,10 @@ p('Decentralized Knowledge Marketplace','TitleX')
 p('Status report and completion plan | 11 October 2026')
 p('<b>Overall status: partially complete.</b> The core application and many safety controls are implemented. The broader payment experience you requested is still unfinished. It would be inaccurate to say that only testing remains.')
 sub('What this report covers')
-p('Your original architecture-review brief, the subsequent frontend/account and marketplace work, payment improvements, Transak sandbox integration, and the latest provider-independent blockchain receipt contract. The report separates existing foundations from changes made during this work.')
+p('Your original architecture-review brief, the subsequent frontend/account and marketplace work, and the blockchain receipt registry. The report separates existing foundations from changes made during this work.')
 table(['Current position','Meaning'],[
 ('Core application','Welcome/authentication, marketplace, minting, search, auctions, protected content, reviews and account tools have implementation and targeted test evidence.'),
-('Payments','Existing token purchases and separate provider sandbox entry points exist. A single complete fiat or cross-chain purchase-to-payout flow is not yet connected.'),
+('Payments','The current demo uses direct wallet purchases on Polygon Amoy. Fiat checkout, currency conversion and cross-chain swaps are outside the current flow.'),
 ('Blockchain recording','New receipt registry source and local tests are complete. Its deployment, backend recording worker and entitlement connection are not complete.'),
 ('Delivery scope','A local college demonstration. No new public deployment, mainnet payment or real-money checkout was performed in this work.')],[120,379])
 sub('Evidence boundary')
@@ -84,20 +84,14 @@ p('<b>Deployment limit:</b> the new funded-settlement source is not deployed to 
 p('Added bounded retries, review holds and operator recovery/full-refund verification. This is not automatic refund submission, an exclusive listing reservation, or a complete captured-payment reconciliation service.')
 sub('Fee handling already established')
 p('The existing DKM platform cut is 5% of the asset fee, paid from seller proceeds. It must not be added again as a buyer surcharge. Provider/FX/network fees need a clear payer allocation and an exact, expiring quote; totals already containing a fee must not have that fee added twice.')
-page('05','Transak: what works and what does not')
-table(['Implemented / verified','Limit still present'],[
-('Staging credentials authenticate; real BUY widget session creation succeeded.','Creating a session is not completing a payment or purchasing a DKM asset.'),
-('Server-only credentials; encrypted shared access-token cache and serialized use.','No live-money configuration or production readiness is claimed.'),
-('Funding entry requires login and a verified destination wallet.','No walletless embedded-wallet journey yet.'),
-('Saved account-scoped order history; server-side order refresh validates ID, wallet, BUY direction, Polygon and USDC.','Manual order ID entry; no automatic webhook discovery. History is the 50 most recently checked saved orders.'),
-('Provider-reported status, amounts and fees shown without duplicate fee addition.','Provider report is not independent chain confirmation, an asset quote or access entitlement.'),
-('Saved seller preference: USDC, USD, EUR, INR or IDR. SELL sandbox session creation for EUR succeeded.','Preferences do not change listing prices or guarantee available payout routes. No completed withdrawal or automatic seller payout.')],[249,250])
-sub('Why funding is still separate from a marketplace purchase')
-p('Transak staging delivers its sandbox TRNSK token, not the DKM MockUSDC used by the existing marketplace. A sandbox success therefore cannot truthfully be treated as funding the current asset purchase. The connection between payment, seller payout, blockchain receipt and access still needs implementation.')
-sub('UPI, other crypto and arbitrary currencies')
-p('UPI has not been verified in the current staging path. No arbitrary-token swap/bridge route is implemented. LI.FI was investigated, but there is no supported route into this Amoy custom-token setup. Provider support, network liquidity, country and payout eligibility constrain what can be offered.')
-p('The product should show only supported combinations. It cannot promise every cryptocurrency, every payment method or every seller fiat currency. No additional Onramp.money, MoonPay or Alchemy Pay account is required by the current owner checklist.')
-p('Provider documentation used during the payment work is listed on page 11. Availability statements here reflect the recorded integration checks, not a new provider eligibility assessment on the report date.','SmallX')
+page('05','Wallet-only testnet payments')
+table(['Current flow','Boundary'],[
+('Wallet confirmation','The buyer signs a transaction through MetaMask on Polygon Amoy, chain ID 80002.'),
+('Asset payment','The buyer pays with the exact MockUSDC token configured for the deployed marketplace. Test POL pays gas.'),
+('Access record','The deployed marketplace records the purchase entitlement; the creator retains the registration NFT.'),
+('Current scope','The demo does not provide UPI, card checkout, fiat conversion or cross-chain swaps.')],[160,339])
+sub('Marketplace fee')
+p('The buyer pays the listed asset price plus wallet gas. The platform deduction comes from seller proceeds. A quote is time-limited and does not reserve the asset.')
 page('06','New blockchain payment receipt registry')
 sub('Latest completed work: commit 6612caf')
 p('Added <b>PaymentReceiptRegistry</b> as a separate contract. It records the authorized backend\'s attestation of a payment and seller payout, without replacing KnowledgeAsset or Marketplace.')
@@ -116,9 +110,8 @@ p('Use private salted evidence commitments and deterministic keyed provider-refe
 page('07','Testing and security: evidence, not assumptions')
 table(['Evidence recorded','Result and scope'],[
 ('Contracts - latest run','128 local Hardhat tests passed, including 7 receipt-registry tests. Compilation and TypeScript checking passed. Existing coverage includes minting, auctions, royalties and funded settlement.'),
-('Backend - selected suites','39 combined checks passed during order-history work; a later selection of 37 auth/payment/Transak checks passed during seller-payout work. These are different selections, not additive counts or a full production test claim.'),
-('Frontend','Production build passed. Earlier 8 regression groups and later targeted Transak/payout groups passed. Not all possible browser journeys were exercised.'),
-('Provider APIs','Real Transak staging authentication, BUY session and EUR SELL session creation succeeded. No completed real provider checkout or withdrawal was verified.'),
+('Backend','Prior dated test results are recorded in TEST_EVIDENCE.md. The cleanup changed the payment integration and this turn did not rerun tests.'),
+('Frontend','Prior build and regression results are recorded in TEST_EVIDENCE.md. This cleanup did not rerun them.'),
 ('Browser / deployment','Welcome rendering and protected-page redirect checked; earlier marketplace rendering checked. Interactive buyer/seller wallet signing and full payment-to-access acceptance remain.'),
 ('Static contract audit','Earlier Slither result: 0 high, 0 medium, 4 low timestamp findings and 1 compiler informational finding. New receipt registry has not been separately Slither-reviewed.')],[128,371])
 sub('Implemented security measures')
@@ -142,13 +135,12 @@ page('09','What you need to do, step by step')
 for a,b in [
 ('1. Send the college requirements.','Provide the deadline and rubric. Confirm whether QAOA pricing, VQC embeddings and rich quality scoring are mandatory, and whether a clearly labelled provider sandbox is acceptable for payment demonstrations.'),
 ('2. Prepare buyer and seller accounts.','Use two separate DKM accounts/browser profiles and two wallets. For the existing marketplace demo, confirm Polygon Amoy, chain ID 80002, and obtain test POL plus DKM MockUSDC. Verify each wallet on Account. Send only public addresses and buyer/seller labels.'),
-('3. Complete one Transak sandbox order.','Keep partner fee at zero. Log in, verify the wallet, open Add USDC and the sandbox. Follow the official sandbox instructions only. Return to DKM and enter the order ID under Verify sandbox order. Send the order ID, payment method and any non-secret error. If UPI is absent, report it rather than making a real payment.'),
-('4. Check withdrawal eligibility if needed.','Enable SELL in the Transak portal if required, save the preferred payout currency in Account and open the withdrawal sandbox. Use documented test details only. Report available routes; a saved currency preference does not prove payout eligibility.'),
+('3. Run the wallet purchase flow.','Use MetaMask on Polygon Amoy, the deployed marketplace’s configured MockUSDC and test POL for gas. Record the transaction result and verify that access appears only after the on-chain purchase.'),
 ('5. Configure Google login if it is part of the demo.','Create a Google OAuth Web Application client. Register http://localhost:8000/api/auth/google/callback. Save GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GOOGLE_REDIRECT_URI in ignored backend/.env; keep FRONTEND_ORIGIN=http://localhost:3000. Tell me configuration is ready, without sharing secrets.'),
 ('6. Enable the walletless development dependency.','For the no-MetaMask requirement, create a Privy development app, allow localhost and provide its public app ID. Report any setup blocker before buying a plan. Secure integration and recovery remain my work.'),
 ('7. Protect project data.','Back up the existing CONTENT_MASTER_KEY securely and back up the Docker PostgreSQL database. Rotate the previously exposed RPC credential in its provider dashboard and update local ignored configuration. Do not replace the content key without migration.'),
 ('8. Participate in final acceptance.','Keep MetaMask available for wallet signatures and test transactions. Review any concrete test deployment proposal when ready. No production hosting, real funds or extra provider signup is needed now.')]: item(a,b)
-p('<b>Already resolved:</b> Hardhat and its skill were found in the contract project. You do not need to install or supply Hardhat again. Transak credentials are already saved and authenticated.','SmallX')
+p('<b>Already resolved:</b> Hardhat and its skill were found in the contract project. You do not need to install or supply Hardhat again.','SmallX')
 page('10','Completion criteria and deferred scope')
 sub('Final local acceptance run')
 table(['Journey','Required evidence'],[
@@ -177,13 +169,10 @@ table(['Date / commit','Delivered change'],[
 ('01 Oct / d55cb69','Supported crypto funding guidance and testnet limitations.'),
 ('09 Oct / 2110dd9','Payment total review and refreshed checkout state.'),
 ('09 Oct / 0c50cee','Legacy marketplace access and canonical settlement receipts.'),
-('10 Oct / eb343cf','Authenticated Transak staging funding sessions.'),
-('10 Oct / 5ea58c1','Account-scoped verified Transak sandbox order history.'),
-('10 Oct / c2eb3d0','Seller payout preferences and hosted SELL sandbox entry.'),
 ('10 Oct / 6612caf','Provider-independent payment receipt registry and tests.')],[120,379])
-p('Repository evidence: original pasted architecture review; PROJECT_CONTEXT.md (historical baseline); ROADMAP_STATUS.md (historical roadmap); MASTER_TODO.md; LOCAL_PAYMENT_DEMO.md; PAYMENT_RECORDING.md; commit history and prior test records. Newer documents supersede older unfinished-item lists.','SmallX')
+p('Repository evidence: original pasted architecture review; PROJECT_CONTEXT.md; ROADMAP_STATUS.md; MASTER_TODO.md; DEMO_RUNBOOK.md; PAYMENT_RECORDING.md; commit history and prior test records. Newer documents supersede older unfinished-item lists.','SmallX')
 p('Review: <link href="https://github.com/parzival787/capstone-project/pull/1" color="#167D8D">github.com/parzival787/capstone-project/pull/1</link> (existing draft PR; no merge performed).','SmallX')
-p('Provider references used in the integration work: <link href="https://docs.transak.com/guides/sandbox-credentials" color="#167D8D">Transak sandbox instructions</link>; <link href="https://docs.transak.com/api/public/create-widget-url" color="#167D8D">widget session API</link>; <link href="https://docs.transak.com/api/public/get-order-by-order-id" color="#167D8D">order lookup API</link>; <link href="https://docs.transak.com/customization/query-parameters" color="#167D8D">widget parameters</link>. Provider eligibility must be checked for the selected route before acceptance.','SmallX')
+p('Current demo payments are signed directly through MetaMask on Polygon Amoy using the configured MockUSDC token.','SmallX')
 def footer(c,d):
  c.setStrokeColor(colors.HexColor('#C5D6DC'));c.line(48,44,A4[0]-48,44)
  c.setFont('Helvetica',8);c.setFillColor(colors.HexColor('#506B7A'));c.drawString(48,30,'DKM | Status as of 11 October 2026 | Local college demo');c.drawRightString(A4[0]-48,30,str(d.page))

@@ -1,137 +1,113 @@
-# backend
+# DKM backend
 
-FastAPI backend. Start from this directory with `venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000`. Local `.env` supplies private configuration. PostgreSQL, configured Ollama/model cache, Pinata and Amoy RPC must be available. The master key must remain stable to decrypt saved content. Set `PINATA_GATEWAY` to your dedicated `*.mypinata.cloud` hostname; TLS verification remains enabled.
+The FastAPI backend connects accounts, document processing, PostgreSQL/pgvector, encrypted Pinata storage and Polygon Amoy. It verifies access before decrypting a protected document. This guide covers the essential files for understanding and operating that flow.
 
-## Files
+## Start the backend
 
-### [.env.example](.env.example)
+Run these commands from `backend/` with the existing database and private configuration:
 
-Repository/tooling metadata controlling ignores, linting or project behavior; not user-facing application logic.
+```powershell
+.\venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
 
-### [acceptance.py](acceptance.py)
+API reference: http://localhost:8000/docs. For development, add `--reload`; otherwise restart the process after editing Python or configuration. On a fresh setup, create the virtual environment and install `requirements.txt` first. The pgvector extension, configured Ollama model and cached MiniLM model must be available.
 
-Runs consolidated acceptance commands and records outcomes; execution can require databases/services and should use isolated test state.
+## Essential configuration
 
-### [check_demo_readiness.py](check_demo_readiness.py)
+Use `.env.example` as a reference and keep real values in the ignored `.env`. Existing installations should preserve their configuration, particularly the master key.
 
-Checks configured dependencies and deployment readiness, not a substitute for interactive end-to-end purchase/download.
+| Setting | Purpose |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection; required, with no hard-coded password fallback. |
+| `CONTENT_MASTER_KEY` | Base64-encoded 32-byte key used to wrap per-file encryption keys. Replacing it makes existing wrapped keys unusable. |
+| `PINATA_JWT` | Backend-only credential for Pinata uploads. |
+| `PINATA_GATEWAY` | Optional dedicated `name.mypinata.cloud` hostname, without a URL path. Preferred for retrieval. |
+| `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | Model service endpoint and assessment model. |
+| `BLOCKCHAIN_RPC_URL`, `BLOCKCHAIN_CHAIN_ID` | RPC endpoint and intended network; the demo uses Amoy 80002. |
+| `KNOWLEDGE_ASSET_ADDRESS`, `MARKETPLACE_ADDRESS` | Deployed registry and marketplace addresses. |
+| `LEGACY_KNOWLEDGE_ASSET_ADDRESS`, `LEGACY_MARKETPLACE_ADDRESSES`, `LEGACY_TOKEN_LIMIT` | Preserve the reviewed original registry/market access boundary. |
+| `FRONTEND_ORIGIN` | Exact browser origin accepted by authentication checks. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Optional Google authentication configuration. |
 
-Main entry points: `main`.
+Do not send backend credentials to the frontend or commit them. Provider workers are optional and must be configured deliberately.
 
-### [check_restore.py](check_restore.py)
+## Files to read first
 
-Database backup/restore verification helper; inspect disposable target controls before running.
+| File | Responsibility and connection to the rest of the app |
+| --- | --- |
+| [main.py](main.py) | Creates FastAPI, registers routes/services, coordinates analysis, uploads, search, mint linking/recovery and protected downloads. Start here to trace an HTTP request. |
+| [services/auth.py](services/auth.py) | Scrypt password hashing, revocable cookie sessions, Google OAuth, origin checks, throttling and expiring wallet-signature challenges. Supplies authenticated users to routes. |
+| [services/pgvector_client.py](services/pgvector_client.py) | Database connections, table setup, asset persistence, exact-duplicate constraints and vector queries. Connects account, content and token records. |
+| [services/text_extractor.py](services/text_extractor.py) | Extracts a bounded text sample from supported document formats for analysis. The sample is not a full-document review. |
+| [services/llm_enrichment.py](services/llm_enrichment.py) | Requests structured Ollama metadata and evidence-backed criterion scores. Validates quotes and calculates the overall quality score; invalid output is rejected. |
+| [services/embedding.py](services/embedding.py) | Loads cached MiniLM and produces normalized 384-dimensional summary/query embeddings. |
+| [services/quantum_search.py](services/quantum_search.py) | Production cosine candidate retrieval and deterministic MMR selection. Historical graph/QUBO helpers remain separate. |
+| [services/quantum_hash.py](services/quantum_hash.py) | Classical BLAKE3 byte hashing and integrity comparison, despite the historical filename. |
+| [services/fraud_detector.py](services/fraud_detector.py) | Exact-byte duplicate and small-file checks. It does not establish plagiarism or originality. |
+| [services/content_security.py](services/content_security.py) | AES-256-GCM content encryption and per-file-key wrapping/unwrapping; digest is associated authenticated data. |
+| [services/ipfs_gateway.py](services/ipfs_gateway.py) | Validates the dedicated Pinata hostname and supplies the preferred/fallback retrieval gateways. TLS remains verified. |
+| [services/blockchain.py](services/blockchain.py) | Reads registration and purchase state, verifies network/configuration and preserves eligible legacy access. |
+| [services/mint_recovery.py](services/mint_recovery.py) | Looks for a matching completed mint before the user retries an uploaded draft. |
+| [services/payments/quotes.py](services/payments/quotes.py) | Creates five-minute buyer-bound purchase terms and rechecks price, listing and fee distribution on acceptance. |
+| [services/reviews.py](services/reviews.py) | Purchaser review endpoints with account/wallet and entitlement checks. |
+| [services/positions.py](services/positions.py), [services/activity.py](services/activity.py) | Wallet-specific positions and bounded activity views. Incomplete history does not represent lifetime totals. |
+| [services/event_indexer.py](services/event_indexer.py) | Optional durable event indexing with checkpoints; coverage depends on worker configuration and progress. |
 
-Main entry points: `main`.
+## Upload, purchase and download flow
 
-### [init_content_key.py](init_content_key.py)
+1. Authentication creates a server-side session. A signed challenge links the wallet to that account.
+2. Analysis extracts text, generates validated metadata and scores, and prepares a semantic representation.
+3. Upload hashes the plaintext, rejects exact duplicates, encrypts content and pins ciphertext/metadata. PostgreSQL stores the catalog entry and wrapped key.
+4. The browser signs the mint transaction separately. The backend validates the matching creator/CIDs before linking the token. An interrupted mint can leave a recoverable draft.
+5. A buyer accepts a fresh quote and signs the wallet payment. The contract records entitlement only when token settlement succeeds.
+6. Download authenticates the account and wallet, checks on-chain access and asset state, matches the registered CIDs to the stored row, retrieves ciphertext, decrypts and recomputes BLAKE3 before returning the file.
 
-Generates/provisions backend encryption master-key material. Output is secret and must never be pasted into this handbook.
+A quote is not a reservation. Provider confirmation is not access entitlement. The backend is a trusted key custodian and can decrypt files; an authorized recipient can retain downloaded plaintext.
 
-Main entry points: `main`.
+## Database inspection and recovery
 
-### [main.py](main.py)
+The observed local service is Docker container `dkm-postgres`, port 5432. Adjust user/database names to the actual private configuration:
 
-FastAPI composition root: registers routers, starts database setup/workers, validates uploads, performs Pinata storage, search, access/download, recovery and provider-order endpoints. The central bridge between HTTP requests and services.
+```powershell
+docker exec -it dkm-postgres psql -U postgres -d dkm
+```
 
-Main entry points: `duplicate_upload`, `validation_error`, `private_response_headers`, `startup`, `shutdown`, `root`, `health`, `analyze`, `upload_ipfs`, `SearchRequest`, `read_upload`, `search`, `check_asset_access`, `download_asset`, `asset_description`, `asset_details`, `LinkTokenRequest`, `recover_mint`, `link_token`, `dashboard`, `capabilities`, `account_reviews`, `latest_payment`, `activity`, `require_order_owner`, `razorpay_webhook`, `settle_payment`, `create_payment`, `get_payment`, `confirm_payment`.
+Inside psql:
 
-### [migration_inventory.py](migration_inventory.py)
+```sql
+\dt
+SELECT id, title, token_id, price_usdc FROM knowledge_assets ORDER BY id DESC LIMIT 20;
+SELECT id, username, created_at FROM app_users ORDER BY id DESC LIMIT 20;
+```
 
-Snapshots old deployment/state for safe transition planning.
+`app_users` and `app_sessions` hold account/session records; `knowledge_assets` connects vectors, CIDs, wrapped keys and tokens; `purchase_quotes` holds reviewed terms. Never share credential/session/key columns or database dumps. Deleting upload records can break existing purchased downloads even though the blockchain entitlement survives. Full recovery requires the database, original master key and available pinned files.
 
-Main entry points: `main`.
+## Operations and tests
 
-### [mint_test_usdc.py](mint_test_usdc.py)
+- [acceptance.py](acceptance.py): runs the consolidated backend, frontend and contract checks and records results. Database tests use disposable schemas; inspect prerequisites before running.
+- [check_demo_readiness.py](check_demo_readiness.py): checks dependencies/configuration; not a complete user-workflow test.
+- [mint_test_usdc.py](mint_test_usdc.py): previews Amoy mock-token funding; `--send` signs a real testnet mint. Each send adds tokens and consumes signer gas.
+- [requirements.txt](requirements.txt): backend dependencies; [requirements-research.txt](requirements-research.txt): separate experiment dependencies.
+- [tests/README.md](tests/README.md): test-module reference; [test_ipfs_gateway.py](test_ipfs_gateway.py): gateway ordering and hostname validation.
 
-Amoy-only test MockUSDC mint CLI. Preview by default; --send signs a transaction using existing private configuration. Each send creates additional tokens.
+```powershell
+.\venv\Scripts\python.exe -m unittest tests.test_auth tests.test_payments tests.test_quotes test_ipfs_gateway
+```
 
-Main entry points: `main`.
+Run `acceptance.py` for the consolidated checks. See [../TEST_EVIDENCE.md](../TEST_EVIDENCE.md) for dated results and limits.
 
-### [operator_roles.sql](operator_roles.sql)
+## Optional modules and research
 
-Database role/privilege setup for operational separation.
-
-### [payment_recovery.py](payment_recovery.py)
-
-Operator CLI for payment reconciliation; may change financial workflow state.
-
-Main entry points: `main`.
-
-### [payout_recovery.py](payout_recovery.py)
-
-Operator CLI for seller payout reconciliation.
-
-Main entry points: `main`.
-
-### [requirements-research.txt](requirements-research.txt)
-
-Python dependency constraints for research simulation. Installed versions and saved benchmark versions may differ.
-
-### [requirements.txt](requirements.txt)
-
-Python dependency constraints for backend runtime. Installed versions and saved benchmark versions may differ.
-
-### [sync_history.py](sync_history.py)
-
-Backfills event history from chain with bounded/checkpointed progress.
-
-Main entry points: `main`.
-
-### [test_blockchain.py](test_blockchain.py)
-
-Test or diagnostic coverage for blockchain. File presence alone does not prove that tests passed.
-
-### [test_insert.py](test_insert.py)
-
-Test or diagnostic coverage for insert. File presence alone does not prove that tests passed.
-
-Main entry points: `main`.
-
-### [test_ipfs_gateway.py](test_ipfs_gateway.py)
-
-Tests gateway ordering, fallback behavior and rejection of non-Pinata destinations.
-
-Main entry points: `GatewayTests`.
-
-### [test_knowledge_asset.py](test_knowledge_asset.py)
-
-Test or diagnostic coverage for knowledge asset. File presence alone does not prove that tests passed.
-
-### [test_marketplace.py](test_marketplace.py)
-
-Test or diagnostic coverage for marketplace. File presence alone does not prove that tests passed.
-
-### [test_raw_vector.py](test_raw_vector.py)
-
-Test or diagnostic coverage for raw vector. File presence alone does not prove that tests passed.
-
-Main entry points: `main`.
-
-### [test_search.py](test_search.py)
-
-Test or diagnostic coverage for search. File presence alone does not prove that tests passed.
-
-Main entry points: `main`.
-
-### [test_setup.py](test_setup.py)
-
-Test or diagnostic coverage for setup. File presence alone does not prove that tests passed.
-
-### [verify_transak_coverage.py](verify_transak_coverage.py)
-
-Historical staging route/quote discovery evidence capture; offers and quotes can expire.
-
-Main entry points: `main`.
-
-### [verify_transak_token.py](verify_transak_token.py)
-
-Historical provider test-token chain verification, not verification of the current MockUSDC purchase.
-
-Main entry points: `abi`, `verify`.
-
-## Subdirectories
-
-- [research](research/README.md)
-- [services](services/README.md)
-- [tests](tests/README.md)
+[services/payments/README.md](services/payments/README.md) describes the active wallet purchase and optional audit-recording boundaries. The current demo pays the configured test MockUSDC directly from the buyer wallet; it does not perform fiat conversion.
+
+[research/README.md](research/README.md) describes QAOA pricing and VQC representation experiments. They run on classical simulators, do not set live listing prices or replace production embeddings, and underperformed the principal classical baselines in the retained benchmark. Results are in [../research_results](../research_results/README.md).
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Database connection failure | Docker/container running, required DATABASE_URL, correct credentials and pgvector extension. |
+| Upload or analysis failure | Pinata credential, Ollama endpoint/model and model cache; do not substitute fabricated scores. |
+| Download 503 | Matching upload/key row, chain RPC, gateway response and integrity verification. Public gateways may require browser challenges; configure your dedicated gateway. |
+| Certificate failure | Network interception and approved certificate configuration; keep TLS verification enabled. |
+| Purchase succeeded but download unavailable | Recheck entitlement and the storage/key path; buying again does not restore missing content. |

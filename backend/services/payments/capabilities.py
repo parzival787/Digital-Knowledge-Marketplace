@@ -3,7 +3,6 @@ import os
 
 from web3 import Web3
 
-from . import transak
 from .razorpay_provider import RazorpayProvider
 from .settlement import SETTLEMENT_ABI, function_abi
 from .market_profiles import market_profile
@@ -39,11 +38,6 @@ def chain_routes():
 
 def payment_capabilities():
     try:
-        transak.configuration()
-        transak_ready = True
-    except (ValueError, TypeError):
-        transak_ready = False
-    try:
         markets, funded = chain_routes()
         chain_ready = bool(markets)
     except Exception:
@@ -65,12 +59,6 @@ def payment_capabilities():
             "Marketplace is paused or its deployment could not be verified. Retry before paying.", "purchase", chain_id=80002),
         "auction": route(chain_ready, "available" if chain_ready else "unavailable",
             "Use verified marketplace auctions. Paused markets may still allow refunds/finalization; new bids are checked separately.", "auction", chain_id=80002),
-        "transak_buy": route(transak_ready, "sandbox" if transak_ready else "configuration_required",
-            "USDC on Polygon staging delivers TRNSK on Amoy. Start from a TRNSK listing for a bound funding quote; legacy MockUSDC listings require their original token. Funding never purchases an asset.", "funding",
-            selected_token="USDC", delivered_token="TRNSK", provider_network="polygon", grants_access=False),
-        "transak_sell": route(transak_ready, "sandbox" if transak_ready else "configuration_required",
-            "Hosted sandbox entry only. SELL enablement and actual payout eligibility are determined by the provider.", "payout",
-            payout_verified=False, grants_access=False),
         "razorpay": route(razorpay_ready, "sandbox" if razorpay_ready else "configuration_required",
             "Test checkout; listing and settlement funding are checked before creating an order." if razorpay_ready else
             "Test checkout requires provider credentials, a test rate and a deployed funded-settlement interface.", "purchase"),

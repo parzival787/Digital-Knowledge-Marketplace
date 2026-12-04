@@ -4,12 +4,10 @@ from unittest.mock import patch, AsyncMock
 from uuid import uuid4
 from services import event_indexer as index
 from services.payments import recording_sources as source
-from tests import test_transak
+from tests.db_case import DatabaseTestCase
 
 
-class SourceTests(unittest.IsolatedAsyncioTestCase):
-    asyncSetUp=test_transak.TransakTests.asyncSetUp
-    asyncTearDown=test_transak.TransakTests.asyncTearDown
+class SourceTests(DatabaseTestCase):
 
     async def prepare(self):
         for module in (index,source):

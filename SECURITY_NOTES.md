@@ -1,4 +1,4 @@
-## TRNSK continuation checks — 2026-10-12
+## Current security checks
 
 CONTENT_MASTER_KEY presence confirmed without revealing it. Settlement/recorder
 keys are absent; workers disabled. Deployment requires distinct admin, settlement

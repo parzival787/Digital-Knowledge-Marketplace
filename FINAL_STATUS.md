@@ -1,38 +1,32 @@
-# DKM status — 2026-10-12
+# DKM current status
 
-Deployment approval has now been received and public roles saved. Read-only
-preparation passed. Deployment is blocked by an approved-admin/local-key mismatch
-and zero admin test POL. See the current gate in HUMAN_ACTION_REQUIRED.md.
-No transactions have been sent or active addresses changed.
+The project is a local college demo centered on wallet-based blockchain purchases.
+The current intended payment flow is MetaMask on Polygon Amoy (chain ID 80002),
+with the deployed marketplace's configured MockUSDC for asset prices and test POL
+for gas. Fiat checkout and currency conversion are outside this demo.
 
-Pre-deployment engineering for the TRNSK college sandbox is implemented and
-automated acceptance passed. The complete interactive college demo is NOT yet
-finished: explicit deployment approval, public role addresses, test funding,
-wallet signatures and hosted provider checkout remain required.
+## Implemented project areas
 
-| Evidence | Actual result |
-|---|---|
-| Implemented | Generic 6/18-decimal market profiles; explicit seller prices; listing-bound BUY; sale-bound SELL; provider quotes/fees; canonical token delivery; dynamic Razorpay settlement; legacy preservation; adaptive indexing; guarded deployment package |
-| Automated | 82 backend tests, 15 frontend tests, frontend production build, 129 contract tests and contract typecheck passed; final 11-test Transak/funding follow-up passed |
-| Read-only Amoy | TRNSK verified at official address, symbol TRNSK, decimals 18, code and ERC20 calls; current market unchanged |
-| Provider API | Staging coverage and BUY quote verified; observed USD/EUR cards, no INR/UPI in localhost lookup |
-| Browser | Welcome/signup authentication-only navigation verified; Google setup pending |
-| Not yet run | Approved deployment, real staging token delivery/purchase/SELL, signed S/B1/B2 auction and live audit recording |
-| Production excluded | Mainnet, universal crypto support, real-money FX, hosting, KYB, independent audit and managed signing |
+- Account login and authenticated application navigation.
+- Knowledge-asset upload, assessment, encryption, IPFS storage, minting, and
+  protected download flow.
+- Marketplace listings, direct wallet purchases, seller-side fee accounting, and
+  on-chain access checks.
+- Auctions, bids, settlement, and refund functions supported by the deployed
+  contracts.
+- Semantic search and separate QAOA/VQC simulator experiments.
 
-Existing core account/content/mint/search/reviews, durable payment recovery,
-receipt audit jobs, legacy access and required QAOA/VQC implementations remain.
-No QAOA/VQC rerun or production search/pricing change was made.
+## What still needs live demonstration
 
-Active contracts and legacy configuration are unchanged. Settlement and recording
-workers are disabled; separate signer keys are absent. CONTENT_MASTER_KEY exists
-without exposing its value. Google credentials are absent.
+Use separate test wallets and record the actual outcomes for minting, listing,
+purchase, access denial for a non-buyer, download, and auction lifecycle. These
+steps require the local app, an Amoy RPC, MetaMask signatures, test MockUSDC, and
+test POL. Historical automated results in TEST_EVIDENCE.md are dated evidence and
+are not a fresh run for this cleanup.
 
-History remains an indexed range, not complete lifetime totals. The bounded RPC
-attempt preserved its checkpoint on error. Direct entitlement checks remain usable.
-The existing restore drill covered its then-current 12 tables; new tables have not
-been included in another full restore drill. Prior Slither result remains 0 high,
-0 medium, 4 timestamp lows, 1 compiler informational; no Solidity source changed.
+## Safety and deployment boundary
 
-See HUMAN_ACTION_REQUIRED.md for the approval package, MIGRATION_PLAN.md for
-constructors/activation/rollback and DEMO_RUNBOOK.md for final observed acceptance.
+No contract deployment or transaction was performed as part of the source cleanup.
+Do not treat local Solidity changes as a deployed contract upgrade. Existing
+contract addresses, NFT ownership, listings, and buyer entitlements must remain
+unchanged.

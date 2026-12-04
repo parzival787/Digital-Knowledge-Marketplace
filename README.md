@@ -26,7 +26,7 @@ API reference when the backend is running: http://localhost:8000/docs. Match fro
 - Five-minute purchase quotes do not reserve listings. The recorded platform rate is 5%, deducted from seller proceeds; configured royalties also reduce proceeds.
 - Protected downloads verify on-chain access, decrypt on the backend and check the recovered plaintext hash.
 
-The user-facing payment route is wallet-only. Retained Transak/Razorpay/payout/receipt code supports historical and optional workflows; its presence is not a claim of live fiat conversion or universal currency support. QAOA/VQC are offline simulator experiments, not production search or price-setting algorithms.
+The active payment route is wallet-only: buyers sign purchases with MetaMask, pay the configured Amoy MockUSDC, and use test POL for gas. Fiat checkout and currency conversion are outside the current demo. QAOA/VQC are offline simulator experiments, not production search or price-setting algorithms.
 
 ## Start locally (Windows PowerShell)
 

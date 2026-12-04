@@ -57,7 +57,6 @@ table(['Stage / reference','Work completed or advanced'],[
 ('Access and recovery\ne117c79 - 0cfd760','Hardened encrypted downloads, duplicate detection, reviews, search filtering and account boundaries; added reviewed payment recovery and production payment design notes.'),
 ('Welcome and checkout\n9d2c57a - 2110dd9','Added welcome-first flow, funding readiness, safer wallet checks, fee review and refreshed checkout preconditions.'),
 ('Legacy compatibility\n0c50cee','Preserved old-market entitlements and operations; verified canonical settlement receipts.'),
-('Hosted provider flow\neb343cf - c2eb3d0','Added authenticated Transak staging sessions, saved verified BUY orders and seller payout preferences/SELL sandbox entry.'),
 ('Audit and capabilities\n6612caf - 1ef81aa','Added audit-registry source/tests, server-derived route availability and expiring account-bound fixed-price quotes.'),
 ('Required research\nb49d5f6','Implemented and benchmarked QAOA/VQC, published measured results in the app, and added durable BUY reconciliation.'),
 ('Latest engineering\nb871557','Added SELL verification/conflict audit, durable recording jobs, persistent indexing, accounting and direct account positions; reviewed compiler/security/recovery.'),
@@ -102,8 +101,6 @@ page(5,'Web2, Web3 and provider payment work')
 table(['Route','What is implemented','What is not proven'],[
 ('Direct Web3','MetaMask/Amoy checks, configured token purchase, on-chain receipt and entitlement verification.','Final signed seller/buyer/two-bidder acceptance.'),
 ('Razorpay test','Persistent INR test quote/order, signature checks, server-side captured-payment verification, settlement/recovery state.','Actual INR-to-USDC conversion; deployed funded checkout and full live-provider E2E.'),
-('Transak BUY','Authenticated staging session, bound wallet/order checks, durable account history and reconciliation.','Completed hosted sandbox checkout; TRNSK becoming Amoy MockUSDC.'),
-('Transak SELL','Currency preference, staging session, account references, server verification, history and conflict audit.','Completed bank payout or automatic conversion of each DKM sale.'),
 ('Other crypto / fiat','Explicit capability flags and disabled unavailable routes; provider alternatives investigated.','Universal cryptocurrency payment, arbitrary payout currencies, verified UPI or executable Amoy swap/bridge route.')],[90,211,198])
 sub('Reliability and safeguards added')
 bullet('Persisted order state, timestamps, provider identifiers and transaction hashes; serialized competing confirmation/settlement actions and made callbacks/retries repeat-safe.')
@@ -148,7 +145,6 @@ page(8,'Verification and remaining work')
 table(['Evidence level','What can honestly be stated'],[
 ('Implemented','Core account/content/marketplace/auction code, payment persistence, BUY/SELL verification, registry backend, indexing/accounting, dashboards and required research.'),
 ('Locally tested','68 backend tests; 12 frontend regressions; 128 contract tests; production build and contract typecheck. Follow-up index/source suite: six passed, including two newer cases. These counts overlap and are not added together.'),
-('Provider verified','Previously verified real Transak staging authentication and BUY/EUR SELL session creation only. Completed checkout/payout is not verified.'),
 ('Browser checked','Welcome/signup boundaries; disposable-account login/dashboard/logout; six APIs returned 200; direct Amoy positions resolved. Test account removed.'),
 ('Interactive E2E pending','Real signed mint/list/purchase/download/review, two-bidder auction/refund/finalization and hosted provider acceptance.'),
 ('Production-only deferred','Mainnet/hosting, live fiat onboarding/KYB, independent audit, managed signing/key custody and sustained production load validation.')],[124,375])
@@ -166,7 +162,6 @@ table(['No.','Action','Evidence to return'],[
 ('1','Prepare seller S and buyers B1/B2 in separate browser profiles. Verify their MetaMask wallets on Amoy 80002.','Account labels and readiness; never passwords or keys.'),
 ('2','Seller uploads/analyzes/encrypts/mints/links and lists an asset. Buyer purchases, downloads and reviews.','Asset ID, PASS/FAIL per step, public transaction hashes.'),
 ('3','Use a separate auction asset: B1 bids, B2 outbids, B1 withdraws refund, then finalize after expiry.','Bid/refund/finalization hashes and winning-account access result.'),
-('4','Complete supported Transak BUY/SELL sandbox steps. Verify saved order status in DKM; prove funding alone grants no asset access.','Selected route, safe order reference, status or sanitized provider limitation.'),
 ('5','Configure Google test users/callback locally if required. Back up the existing content key; save replacement RPC credentials locally if needed.','"Saved locally" and non-secret setup outcome. Do not overwrite the content key.'),
 ('6','Review the exact migration/deployment proposal before approving contracts or test-gas spending. Arrange historical RPC support if full coverage is required.','Explicit scoped approval, or provider/plan log limits and local configuration readiness.')],[33,297,169])
 sub('Do not share')
