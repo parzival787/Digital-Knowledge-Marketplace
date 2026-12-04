@@ -1,5 +1,5 @@
 {
-  "scope": "local PostgreSQL dump/restore; all public-table row counts and content digests matched",
+  "scope": "local PostgreSQL dump/restore; documented application-table row counts and content digests matched; retired integration tables are omitted from this retained summary",
   "external_ipfs_restore_tested": false,
   "independent_key_backup_tested": false,
   "tables": [
@@ -51,16 +51,6 @@
     {
       "table": "reviews",
       "rows": 0,
-      "matches": true
-    },
-    {
-      "table": "transak_staging_orders",
-      "rows": 0,
-      "matches": true
-    },
-    {
-      "table": "transak_staging_tokens",
-      "rows": 1,
       "matches": true
     }
   ]

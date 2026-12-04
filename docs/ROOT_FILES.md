@@ -16,7 +16,7 @@ Developer/agent workflow instructions and tooling guidance; not executed as an a
 
 ## [DEMO_RUNBOOK.md](../DEMO_RUNBOOK.md)
 
-Historical TRNSK/provider-oriented runbook. Superseded for current wallet-only MockUSDC flow; do not follow its provider steps as current instructions.
+Current manual runbook for the wallet-based Polygon Amoy demo.
 
 ## [ENGINEERING_PLAN.md](../ENGINEERING_PLAN.md)
 
@@ -34,17 +34,9 @@ Project documentation for FINAL STATUS. Treat dated plans and old status notes a
 
 Project documentation for HUMAN ACTION REQUIRED. Treat dated plans and old status notes as historical unless confirmed by current code/deployment.
 
-## [LOCAL_PAYMENT_DEMO.md](../LOCAL_PAYMENT_DEMO.md)
-
-Project documentation for LOCAL PAYMENT DEMO. Treat dated plans and old status notes as historical unless confirmed by current code/deployment.
-
 ## [MASTER_TODO.md](../MASTER_TODO.md)
 
 Project documentation for MASTER TODO. Treat dated plans and old status notes as historical unless confirmed by current code/deployment.
-
-## [MIGRATION_PLAN.md](../MIGRATION_PLAN.md)
-
-Project documentation for MIGRATION PLAN. Treat dated plans and old status notes as historical unless confirmed by current code/deployment.
 
 ## [OWNER_HANDOFF.md](../OWNER_HANDOFF.md)
 
@@ -73,10 +65,6 @@ Project documentation for PRODUCTION PAYMENTS. Treat dated plans and old status 
 ## [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md)
 
 Chronological continuation record. Newer entries supersede older deployment/UI status; read newest first.
-
-## [PROVIDER_RECONCILIATION.md](../PROVIDER_RECONCILIATION.md)
-
-Project documentation for PROVIDER RECONCILIATION. Treat dated plans and old status notes as historical unless confirmed by current code/deployment.
 
 ## [RESEARCH_PLAN.md](../RESEARCH_PLAN.md)
 
@@ -122,22 +110,6 @@ Structured sandbox deployment addresses.example configuration/evidence. Its exis
 
 Structured sandbox deployment addresses configuration/evidence. Its existence alone is not live-state proof.
 
-## [transak_coverage_evidence.json](../transak_coverage_evidence.json)
+## [amoy-test-wallet-funding.json](../amoy-test-wallet-funding.json)
 
-Structured transak coverage evidence configuration/evidence. Its existence alone is not live-state proof.
-
-## [transak_token_evidence.json](../transak_token_evidence.json)
-
-Structured transak token evidence configuration/evidence. Its existence alone is not live-state proof.
-
-## [trnsk-deployment-plan.json](../trnsk-deployment-plan.json)
-
-Structured trnsk deployment plan configuration/evidence. Its existence alone is not live-state proof.
-
-## [trnsk-deployment-preflight.json](../trnsk-deployment-preflight.json)
-
-Structured trnsk deployment preflight configuration/evidence. Its existence alone is not live-state proof.
-
-## [trnsk-wallet-funding.json](../trnsk-wallet-funding.json)
-
-Structured trnsk wallet funding configuration/evidence. Its existence alone is not live-state proof.
+Public testnet POL transfer receipt retained as a sanitized transaction record.

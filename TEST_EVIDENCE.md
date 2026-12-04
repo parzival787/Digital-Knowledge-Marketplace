@@ -2,22 +2,17 @@
 
 87 backend tests passed after isolating activity/positions fixtures from local legacy deployment configuration; includes dedicated gateway validation. 23 frontend regressions, production build, 131 contract tests and contract typecheck passed. Staged secret-value scan found zero matches; environment files/private backups excluded. README links resolve and the PDF matches its staged bytes. Asset 10 dedicated-gateway retrieval returned HTTP 200 and AES-GCM/BLAKE3 verification passed (511,962 bytes). No new browser E2E or public auction was executed.
 
-## Latest TRNSK acceptance — 2026-10-12
+## Latest Amoy acceptance record — 2026-10-12
 
 - Consolidated acceptance_results.json: 82 backend tests, 15 frontend regressions,
   production frontend build, 129 contract tests and contract typecheck passed.
 - Additional canonical-sale eligibility test passed: correct seller/token/positive
-  proceeds, changed block and rejected mismatches. This test is included in the 82-test run. Final Transak/funding follow-up: 11 passed.
+  proceeds, changed block and rejected mismatches. This test is included in the 82-test run.
 - Deployment script rejected the in-process non-Amoy network before any journal
   or public transaction. An initial sandbox command could not load local Hardhat;
   the subsequent permitted run executed the script and verified the guard.
-- Read-only TRNSK evidence: transak_token_evidence.json. Chain 80002, contract code,
-  TRNSK symbol, 18 decimals, balance/allowance and zero-value approve/transfer
-  eth_call passed. These calls do not prove funded transfers.
-- Provider coverage/quote evidence: transak_coverage_evidence.json. Actual staging
-  API response offered USD/EUR card methods, no INR/UPI for localhost lookup.
-  Observed 10-token BUY quote USD 11.46 total with USD 1.46 provider fees; this is
-  expired evidence, not a current price or real FX claim. No order was paid.
+- Expired staging-provider evidence has been removed because that integration is
+  not part of the current project. It was not proof of a completed payment.
 - Migration snapshot refreshed at block 49969644, five listings, zero auctions,
   matching app configuration. Old addresses/wiring preserved.
 - Restarted API returned old token USDC/6 and both purchase/auction capability;
@@ -92,7 +87,7 @@ Everything below records earlier milestones and is superseded by this section.
 
 ## Research and BUY reconciliation milestone (2026-10-11)
 
-- LOCALLY TESTED: 9 Transak database/provider-boundary tests passed, including
+- LOCALLY TESTED: 9 payment database/boundary tests passed, including
   concurrent worker claims, outage recovery and contradictory terminal evidence.
   Provider calls are simulated; no real checkout or payout was performed.
 - LOCALLY TESTED: 7 QAOA/VQC/results-API tests passed: known quantum circuit,
@@ -112,10 +107,9 @@ Everything below records earlier milestones and is superseded by this section.
 
 ## 2026-10-11 baseline (commit 6612caf)
 
-- LOCALLY TESTED: `backend/venv/Scripts/python.exe -m unittest tests.test_auth
-  tests.test_payments tests.test_transak tests.test_receipts tests.test_activity
-  tests.test_legacy_access -q`: **41 passed**. Disposable database schemas;
-  provider/chain boundaries simulated where the tests patch them.
+- LOCALLY TESTED: a historical 41-test backend selection covered authentication,
+  payments, receipts, activity and legacy access. Disposable database schemas
+  were used; external payment/chain boundaries were simulated where patched.
 - LOCALLY TESTED: `contracts/node_modules/.bin/hardhat.cmd test`: **128 passed**.
   Hardhat 3 local in-memory execution; no public deployment.
 - LOCALLY TESTED: from frontend, `node --test tests/*.test.mjs`: **10 passed**.
@@ -133,8 +127,8 @@ Everything below records earlier milestones and is superseded by this section.
   0xDe7bdacb8B3ff631dbcdb09C81c0de7421475A5d, payment token
   0x0bd22C54F90E7309dd5e7e73270Ac72d4cD74719 and paused=false.
   Fixed-price and auction routes available with per-transaction checks;
-  configured Transak BUY/SELL sandbox entry available; Razorpay, actual UPI,
-  arbitrary crypto routing and receipt recording unavailable.
+  wallet fixed-price and auction routes available; fiat checkout, arbitrary crypto
+  routing and receipt recording unavailable.
 - Not INTERACTIVE E2E VERIFIED: wallet signing, completed provider payments,
   payouts, Google login, new registry deployment or recording.
 

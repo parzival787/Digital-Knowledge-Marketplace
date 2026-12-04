@@ -1,21 +1,18 @@
 # output/pdf
 
-Final PDF deliverables. The end-to-end guide documents storage, authentication, payments, auctions, encryption and quantum experiments. Older PDFs remain historical snapshots.
+Current PDF guides are generated from the maintained project documentation.
+Automated results are dated records; consult TEST_EVIDENCE.md for their scope.
 
 ## Files
 
 ### [DKM_Complete_Technical_Handbook.pdf](DKM_Complete_Technical_Handbook.pdf)
 
-Supporting DKM Complete Technical Handbook module. Its directly extracted symbols and references below identify its concrete scope.
+Current project architecture, backend, frontend, contracts, security, and research notes.
 
 ### [DKM_End_to_End_Project_Guide.pdf](DKM_End_to_End_Project_Guide.pdf)
 
-Supporting DKM End to End Project Guide module. Its directly extracted symbols and references below identify its concrete scope.
+Current local wallet-based demo flow and acceptance steps.
 
-### [DKM_Project_Progress_From_Start_2026-10-11.pdf](DKM_Project_Progress_From_Start_2026-10-11.pdf)
+### [DKM_Project_Progress_2026-12-04.pdf](DKM_Project_Progress_2026-12-04.pdf)
 
-Supporting DKM Project Progress From Start 2026 10 11 module. Its directly extracted symbols and references below identify its concrete scope.
-
-### [DKM_Project_Status_and_Completion_Plan.pdf](DKM_Project_Status_and_Completion_Plan.pdf)
-
-Supporting DKM Project Status and Completion Plan module. Its directly extracted symbols and references below identify its concrete scope.
+Current project status, dated evidence boundaries, and remaining demo work.

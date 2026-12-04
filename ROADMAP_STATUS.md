@@ -1,8 +1,8 @@
-## Superseding TRNSK update — 2026-10-12
+## Current wallet demo status
 
-The 20-phase TRNSK brief supersedes earlier payment deployment plans below.
-Pre-deployment token generalization, bound BUY/SELL, runtime quotes, canonical
-delivery, dynamic settlement, migration checks and guarded deployment package are
+The current college demo uses the existing deployed marketplace and configured
+MockUSDC on Polygon Amoy. Direct wallet purchases, canonical transaction checks,
+marketplace migration compatibility and guarded deployment preparation are
 implemented and locally tested. Approval, role addresses, test funding and hosted/
 wallet E2E remain open. FINAL_STATUS.md and MASTER_TODO.md are the current gate
 list; older rows and counts below are historical, not proof of live completion.
@@ -172,7 +172,7 @@ References: [Slither usage](https://github.com/crytic/slither/wiki/Usage) and
 See PRODUCTION_PAYMENTS.md for the selected on-ramp model, provider qualification,
 customer funding/purchase flow, refund policy and operator commands. This resolves
 the design choice, not provider availability or actual INR conversion. Item 13
-remains partial; the current public Transak coverage did not establish India support.
+remains partial; no INR conversion route is part of the current demo.
 Payment recovery now includes durable review holds, bounded retries, audited operator
 resume and server verification of already-processed full test refunds. The checkout
 and dashboard expose review/refund state. Refund submission remains operator-reviewed;

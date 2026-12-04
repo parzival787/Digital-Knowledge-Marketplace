@@ -52,18 +52,6 @@ Test or diagnostic coverage for purchaseSafety. File presence alone does not pro
 
 Test or diagnostic coverage for registryTransition. File presence alone does not prove that tests passed.
 
-### [sellerPayout.test.mjs](sellerPayout.test.mjs)
-
-Test or diagnostic coverage for sellerPayout. File presence alone does not prove that tests passed.
-
-### [transakFunding.test.mjs](transakFunding.test.mjs)
-
-Test or diagnostic coverage for transakFunding. File presence alone does not prove that tests passed.
-
-### [transakOrders.test.mjs](transakOrders.test.mjs)
-
-Test or diagnostic coverage for transakOrders. File presence alone does not prove that tests passed.
-
 ### [walletFees.test.mjs](walletFees.test.mjs)
 
 Test or diagnostic coverage for walletFees. File presence alone does not prove that tests passed.

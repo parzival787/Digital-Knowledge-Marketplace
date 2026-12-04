@@ -39,7 +39,3 @@ Main entry points: `fixture`.
 ### [RoyaltySplitter.test.ts](RoyaltySplitter.test.ts)
 
 Test or diagnostic coverage for RoyaltySplitter. File presence alone does not prove that tests passed.
-
-### [TRNSK.test.ts](TRNSK.test.ts)
-
-Test or diagnostic coverage for TRNSK. File presence alone does not prove that tests passed.

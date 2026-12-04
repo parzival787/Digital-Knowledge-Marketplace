@@ -1,9 +1,8 @@
 import asyncio
 import json
-import unittest
 from types import SimpleNamespace
 from unittest.mock import patch, MagicMock
-from tests import test_transak
+from tests.db_case import DatabaseTestCase
 from services import event_indexer as index
 from web3 import Web3
 from web3.datastructures import AttributeDict
@@ -12,10 +11,7 @@ from eth_utils import event_abi_to_log_topic
 from hexbytes import HexBytes
 
 
-class IndexTests(unittest.IsolatedAsyncioTestCase):
-    asyncSetUp=test_transak.TransakTests.asyncSetUp
-    asyncTearDown=test_transak.TransakTests.asyncTearDown
-
+class IndexTests(DatabaseTestCase):
     async def test_idempotent_history_accounting_and_reorg_fail_closed(self):
         mock=patch.object(index,'get_conn',self.isolated);mock.start();self.addCleanup(mock.stop)
         await index.setup_indexer()

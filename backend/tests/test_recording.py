@@ -13,12 +13,10 @@ from eth_abi import encode
 from eth_utils import event_abi_to_log_topic
 from hexbytes import HexBytes
 from services.payments import recording
-from tests import test_transak
+from tests.db_case import DatabaseTestCase
 
 
-class RecordingTests(unittest.IsolatedAsyncioTestCase):
-    asyncSetUp = test_transak.TransakTests.asyncSetUp
-    asyncTearDown = test_transak.TransakTests.asyncTearDown
+class RecordingTests(DatabaseTestCase):
 
     async def prepare(self):
         mock=patch.object(recording,'get_conn',self.isolated); mock.start(); self.addCleanup(mock.stop)

@@ -37,13 +37,8 @@ from services.auth import router as auth_router, setup_auth, current_user, walle
 from services.pgvector_client import get_conn
 from services.reviews import router as reviews_router
 from services.content_security import seal, unseal, master_key
-from services.payments.transak import router as transak_router, setup_transak
 from services.payments.quotes import router as quotes_router, setup_quotes
-from services.payments.transak_discovery import router as discovery_router
-from services.payments.asset_funding import setup_funding
-from services.payments import sale_payouts
 from services.research_results import router as research_router
-from services.payments.payouts import setup_payouts
 from services.payments.recording import router as recording_router, setup_recording, recording_worker
 from services.event_indexer import router as index_router, setup_indexer, index_worker
 from services.positions import router as positions_router
@@ -54,9 +49,7 @@ from services.positions import router as positions_router
 app = FastAPI(title="DKM API", version="1.0.0")
 app.include_router(auth_router)
 app.include_router(reviews_router)
-app.include_router(transak_router)
 app.include_router(quotes_router)
-app.include_router(discovery_router)
 app.include_router(research_router)
 app.include_router(recording_router)
 app.include_router(index_router)
@@ -98,8 +91,6 @@ app.add_middleware(
 async def startup():
     await setup_tables()
     await setup_auth()
-    await setup_transak()
-    await setup_payouts()
     await setup_recording()
     await setup_indexer()
     if os.getenv("EVENT_INDEXER_ENABLED", "true") == "true":
@@ -107,15 +98,6 @@ async def startup():
     if os.getenv("RECEIPT_RECORDING_ENABLED") == "true":
         app.state.recording_task = asyncio.create_task(recording_worker())
     await setup_quotes()
-    await setup_funding()
-    if os.getenv("TRANSAK_RECONCILIATION_ENABLED", "true") == "true":
-        from services.payments.transak import configuration, reconciliation_worker
-        try:
-            configuration()
-        except ValueError:
-            pass
-        else:
-            app.state.transak_task = asyncio.create_task(reconciliation_worker())
     if os.getenv("SETTLEMENT_ENABLED") == "true":
         from services.payments.settlement import settlement_worker
         app.state.settlement_task = asyncio.create_task(settlement_worker())
@@ -124,7 +106,7 @@ async def startup():
 
 @app.on_event("shutdown")
 async def shutdown():
-    for name in ("settlement_task", "transak_task", "recording_task", "index_task"):
+    for name in ("settlement_task", "recording_task", "index_task"):
         task = getattr(app.state, name, None)
         if task:
             task.cancel()

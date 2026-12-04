@@ -14,10 +14,6 @@ Test or diagnostic coverage for activity. File presence alone does not prove tha
 
 Main entry points: `ActivityTests`.
 
-### [test_asset_funding.py](test_asset_funding.py)
-
-Test or diagnostic coverage for asset funding. File presence alone does not prove that tests passed.
-
 Main entry points: `FundingTests`.
 
 ### [test_asset_price.py](test_asset_price.py)
@@ -74,10 +70,6 @@ Test or diagnostic coverage for payments. File presence alone does not prove tha
 
 Main entry points: `PaymentTests`.
 
-### [test_payouts.py](test_payouts.py)
-
-Test or diagnostic coverage for payouts. File presence alone does not prove that tests passed.
-
 Main entry points: `PayoutTests`.
 
 ### [test_phase1_complete.py](test_phase1_complete.py)
@@ -128,10 +120,6 @@ Test or diagnostic coverage for research results. File presence alone does not p
 
 Main entry points: `ResearchResultsTests`.
 
-### [test_sale_payouts.py](test_sale_payouts.py)
-
-Test or diagnostic coverage for sale payouts. File presence alone does not prove that tests passed.
-
 Main entry points: `SaleEvidenceTests`, `SalePayoutTests`.
 
 ### [test_search_ranking.py](test_search_ranking.py)
@@ -140,23 +128,7 @@ Test or diagnostic coverage for search ranking. File presence alone does not pro
 
 Main entry points: `asset`, `SearchRankingTests`.
 
-### [test_token_delivery.py](test_token_delivery.py)
-
-Test or diagnostic coverage for token delivery. File presence alone does not prove that tests passed.
-
 Main entry points: `DeliveryTests`.
-
-### [test_transak.py](test_transak.py)
-
-Test or diagnostic coverage for transak. File presence alone does not prove that tests passed.
-
-Main entry points: `TransakTests`.
-
-### [test_transak_discovery.py](test_transak_discovery.py)
-
-Test or diagnostic coverage for transak discovery. File presence alone does not prove that tests passed.
-
-Main entry points: `DiscoveryTests`.
 
 ### [test_vqc.py](test_vqc.py)
 

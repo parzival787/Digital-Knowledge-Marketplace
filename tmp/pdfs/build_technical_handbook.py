@@ -63,12 +63,6 @@ PURPOSE = {
 'backend/services/payments/quotes.py': 'Builds purchase terms and validates buyer, market, token, amount and expiry. A quote is not an asset reservation or a payment receipt.',
 'backend/services/payments/capabilities.py': 'Reads deployed market/token wiring and reports route availability. Fails closed when chain/profile verification is unavailable.',
 'backend/services/payments/market_profiles.py': 'Reads token symbol/decimals and market wiring from deployed contracts rather than assuming every token called USDC is identical.',
-'backend/services/payments/transak.py': 'Retained Transak staging order/session verification and durable workflow code. Not the current wallet-only UI payment route.',
-'backend/services/payments/transak_discovery.py': 'Retained provider discovery and quote coverage lookup. Returned methods depend on the provider; no universal currency support is implied.',
-'backend/services/payments/token_delivery.py': 'Checks actual canonical token delivery evidence separately from provider completion status.',
-'backend/services/payments/asset_funding.py': 'Binds funding intent to asset/market/token context; funding alone must not grant access.',
-'backend/services/payments/payouts.py': 'Retained seller payout preferences and order tracking; preferences do not themselves perform conversion or bank payment.',
-'backend/services/payments/sale_payouts.py': 'Binds payout eligibility to verified canonical sales, correct seller, token and positive proceeds.',
 'backend/services/payments/recording.py': 'Optional blockchain receipt recorder workflow with durable transaction management. Receipt logging is not a source of NFT access entitlement.',
 'backend/services/payments/recording_sources.py': 'Validates external/provider/chain source evidence before an optional recording job may assert a receipt.',
 'backend/research/run_embeddings.py': 'Constructs the authored corpus/query splits, runs comparable embedding methods and saves per-query metrics/artifacts.',
@@ -82,7 +76,6 @@ PURPOSE = {
 'contracts/contracts/MockERC20.sol': 'Test ERC-20 with configured decimals and externally callable mint. Creates test currency; never treat its unrestricted issuance as a production stablecoin.',
 'contracts/contracts/PaymentReceiptRegistry.sol': 'Optional restricted receipt-recording contract. Records evidence identifiers without replacing marketplace entitlement rules.',
 'contracts/scripts/deploy-cents.mjs': 'Successor/market/splitter transition script and verification journal for the live one-cent Amoy deployment. Running it is a deployment action, not a harmless diagnostic.',
-'contracts/scripts/deploy-trnsk-sandbox.ts': 'Historical alternative-token sandbox deployment path; does not describe the active MockUSDC market.',
 'contracts/scripts/deploy.ts': 'Deployment entry point for the earlier contract suite; verify target network and existing-state preservation before running.',
 'contracts/scripts/deploy-knowledge-asset.ts': 'Knowledge registry deployment utility; a new address does not migrate old entitlements automatically.',
 'contracts/scripts/verify-deployment.ts': 'Checks deployed contract configuration and wiring against expected values.',
@@ -141,13 +134,9 @@ PURPOSE = {
 'backend/migration_inventory.py': 'Snapshots old deployment/state for safe transition planning.',
 'backend/sync_history.py': 'Backfills event history from chain with bounded/checkpointed progress.',
 'backend/payment_recovery.py': 'Operator CLI for payment reconciliation; may change financial workflow state.',
-'backend/payout_recovery.py': 'Operator CLI for seller payout reconciliation.',
 'backend/operator_roles.sql': 'Database role/privilege setup for operational separation.',
-'backend/verify_transak_token.py': 'Historical provider test-token chain verification, not verification of the current MockUSDC purchase.',
-'backend/verify_transak_coverage.py': 'Historical staging route/quote discovery evidence capture; offers and quotes can expire.',
 'PROJECT_CONTEXT.md': 'Chronological continuation record. Newer entries supersede older deployment/UI status; read newest first.',
 'TEST_EVIDENCE.md': 'Recorded test and verification history, including failures and evidence boundaries. Counts belong to separate dated runs.',
-'DEMO_RUNBOOK.md': 'Historical TRNSK/provider-oriented runbook. Superseded for current wallet-only MockUSDC flow; do not follow its provider steps as current instructions.',
 'contracts/cents-deployment.json': 'Current Amoy successor deployment receipts, original-state snapshot and wiring verification.',
 'contracts/deployment.json': 'Earlier deployment record; compare with the current cents manifest before using addresses.',
 'research_results/vqc_embeddings.json': 'Retained VQC corpus/split/configuration, per-query rankings, metrics, versions and training trace.',
@@ -275,7 +264,7 @@ code('Browser / MetaMask\n  |-- Next.js pages, wallet transactions, query cache\
 para('A blockchain makes relevant contract state inspectable; it does not decentralize the local application server, its database or its master decryption key. An NFT registration is not proof of legal copyright, truth or scientific quality. In the current marketplace, a purchase grants access entitlement while the creator retains NFT ownership.')
 table([['Layer','Responsibility','Trust / failure boundary'],['Frontend','Input, catalog display, wallet signing','Browser state is untrusted; UI hiding is not authorization'],['Backend','Validation, identity, storage, access and orchestration','Trusted with plaintext and decryption material'],['Database','Account/catalog/workflow state and vectors','Must preserve wrapped keys, ownership links and backups'],['IPFS / Pinata','Content-addressed encrypted storage','Pinning/gateway availability is not guaranteed permanence'],['Amoy contracts','Registration, settlement and entitlement state','Testnet gas/tokens; deployed code differs from local source'],['Research','Controlled comparative experiments','Simulated circuits, synthetic/authored data; no advantage claim']],[75,190,210])
 section('Active versus retained scope')
-para('The current customer UI is wallet-only. Transak, Razorpay, payout and receipt-recorder modules remain in the repository for historical work and optional future integration. Their existence does not mean those provider routes are enabled, funded, live or production-ready. Older TRNSK demo documents are superseded for the active MockUSDC purchase path.')
+para('Current purchases use MetaMask on Polygon Amoy. The buyer signs the configured MockUSDC payment transaction; test POL pays gas. Access is granted only after the deployed marketplace records the purchase entitlement.')
 
 chapter('2. Technology stack and why each part exists')
 table([['Technology','Use in DKM'],['Python / FastAPI / Uvicorn','HTTP APIs, typed validation, async I/O and service lifecycle'],['Pydantic / httpx / asyncpg','Boundary schemas, outbound HTTP and PostgreSQL access'],['PostgreSQL + pgvector','Durable relational state and cosine vector candidate search'],['Next.js 14.2.35 / React 18 / TypeScript','Page routing and typed interactive frontend'],['Tailwind / reusable UI primitives / Lucide','Styling, accessible interaction primitives and icons'],['Wagmi / RainbowKit / viem','Wallet connection, chain-aware reads/writes, gas and receipt handling'],['Solidity / OpenZeppelin / Hardhat','Contract implementation, standard tokens/access guards and local tests'],['Ethers / Web3.py','Deployment/operational scripts and backend RPC reads'],['BLAKE3','Plaintext fingerprint and exact-byte integrity checks'],['cryptography AESGCM','Authenticated content encryption and key wrapping'],['Pinata / IPFS','Storage upload and retrieval of content-addressed objects'],['Ollama + OpenAI-compatible SDK','Local structured metadata and rubric scoring; SDK use does not imply OpenAI-hosted inference'],['Sentence Transformers / MiniLM','384D normalized semantic embeddings'],['NumPy / SciPy / scikit-learn','Vector math, optimization, PCA and ridge reconstruction'],['PennyLane','QAOA and VQC circuit simulation for experiments'],['NetworkX / dimod','Retained legacy graph/annealing helpers, inactive in production retrieval']],[160,315])
@@ -334,7 +323,7 @@ para('Configured royalty recipients, when present, change the seller remainder a
 section('Confirmed test-token funding in this session')
 para('At block 50772211, mint(address,uint256) issued 2,000,000 base units to 0x9202BfF93f8A46f7D9BAe982CB1c021e34E8dc66. The confirmed balance at that block was 2.0 MockUSDC. Gas spent was 0.002247510007042198 test POL. Transaction: 0x321780e016a918f8fe48b789f9176c7c5a17f7e6e29390cb92589b957fa5ea20. This proves test funding, not a subsequent purchase or download; later balances can change.')
 section('Retained external-provider architecture')
-para('Retained Razorpay collection requires separate prefunded settlement; it is not INR-to-USDC conversion. Transak completion and optional receipt recording cannot independently grant access. MockPaymentProvider is a non-spending workflow simulator, unlike the actual test-chain MockERC20. Neither retained provider code nor a successful test-token mint proves real UPI/card checkout or arbitrary cryptocurrency conversion.')
+para('The current demo has no fiat checkout or cross-chain swap. MockPaymentProvider is a non-spending workflow simulator and cannot grant access; only a verified on-chain marketplace purchase creates the entitlement.')
 para('Persisted order states include CREATED, PENDING, PROVIDER_CONFIRMED, SETTLEMENT_PENDING, SETTLED, ENTITLEMENT_GRANTED and FAILED. Idempotency and canonical receipt checks protect settlement. These retained paths are separate from the active wallet-only demo.')
 
 chapter('10. QAOA and VQC: implemented experiments')

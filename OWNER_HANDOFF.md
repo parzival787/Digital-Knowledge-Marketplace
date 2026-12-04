@@ -1,6 +1,6 @@
 # DKM handoff: completed work and owner actions
 
-> 2026-10-09: Onmeta is no longer the first onboarding dependency. Follow MASTER_TODO.md for Transak sandbox, Onramp.money qualification and LI.FI/Relay alternatives; older provider choices below are historical.
+> Current demo: use MASTER_TODO.md and DEMO_RUNBOOK.md for the wallet-based Polygon Amoy flow. Fiat collection, conversion and payouts are future scope only.
 
 > Start with [MASTER_TODO.md](MASTER_TODO.md), the consolidated owner and engineering checklist. This document retains detailed background.
 

@@ -8,7 +8,7 @@ Updated 20 October 2026. Changes remain local on the existing feature branch.
   useful loading/empty/error states and direct single-asset links.
 - Active navigation, consistent surfaces and focus indicators. Service diagnostics
   removed from primary navigation; history synchronization details are expandable.
-- Fiat/Transak/UPI/card panels remain removed. Wallet purchase and auction controls
+- Fiat, UPI, and card panels remain removed. Wallet purchase and auction controls
   remain; useful blockchain confirmation links replace raw listing hashes.
 - Search filters out unfinished uploads and deduplicates token/content identities
   before the candidate limit. Separate documents sharing a title are not deleted.

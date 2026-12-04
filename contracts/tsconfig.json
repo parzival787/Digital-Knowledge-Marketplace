@@ -12,7 +12,6 @@
   },
   "include": [
     "./test",
-    "./hardhat.config.ts",
-    "./scripts/deploy-trnsk-sandbox.ts"
+    "./hardhat.config.ts"
   ]
 }

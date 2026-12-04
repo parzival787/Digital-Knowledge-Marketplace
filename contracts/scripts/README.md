@@ -42,12 +42,6 @@ Knowledge registry deployment utility; a new address does not migrate old entitl
 
 Main entry points: `main`.
 
-### [deploy-trnsk-sandbox.ts](deploy-trnsk-sandbox.ts)
-
-Historical alternative-token sandbox deployment path; does not describe the active MockUSDC market.
-
-Main entry points: `main`, `symbol`, `decimals`, `missing`, `record`.
-
 ### [deploy.ts](deploy.ts)
 
 Deployment entry point for the earlier contract suite; verify target network and existing-state preservation before running.
