@@ -84,7 +84,7 @@ npx hardhat test
 npx tsc --noEmit
 ```
 
-See [TEST_EVIDENCE.md](TEST_EVIDENCE.md), [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) and [acceptance_results.json](acceptance_results.json) for dated outcomes. Local unit tests and simulated provider boundaries do not establish a complete live wallet workflow or an independent security audit. No real-money or mainnet completion is claimed.
+See [TEST_EVIDENCE.md](TEST_EVIDENCE.md) and [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for dated outcomes. Local unit tests and simulated provider boundaries do not establish a complete live wallet workflow or an independent security audit. No real-money or mainnet completion is claimed.
 
 The retained VQC benchmark reports test NDCG@10 of 0.905296 for MiniLM and 0.609317 for trained VQC; QAOA reports a 17.6013% mean optimality gap across 64 synthetic cases. See [research_results](research_results/README.md). These are small simulator comparisons with no demonstrated quantum advantage.
 

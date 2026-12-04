@@ -4,8 +4,7 @@ The current college demo uses the existing deployed marketplace and configured
 MockUSDC on Polygon Amoy. Direct wallet purchases, canonical transaction checks,
 marketplace migration compatibility and guarded deployment preparation are
 implemented and locally tested. Approval, role addresses, test funding and hosted/
-wallet E2E remain open. FINAL_STATUS.md and MASTER_TODO.md are the current gate
-list; older rows and counts below are historical, not proof of live completion.
+wallet E2E remain open. MASTER_TODO.md is the current gate list; older rows and counts below are historical, not proof of live completion.
 
 # DKM roadmap audit — updated 2026-10-11
 
@@ -15,7 +14,7 @@ live payment E2E completion. Items overlap, so counts are not an effort percenta
 
 The old aggregate count is retired: QAOA/VQC are mandatory and implemented, and
 source completion differs from provider/deployment/interactive verification.
-Use FINAL_STATUS.md and MASTER_TODO.md for the current acceptance gates. The
+Use MASTER_TODO.md for the current acceptance gates. The
 historical narrative after the table records earlier milestones, not current totals.
 
 | # | Roadmap item | Status | Evidence / remaining work |

@@ -52,3 +52,8 @@ tmp/**/*.log
 tmp/report-review*
 tmp/paper6-*
 contracts /
+/acceptance_results.json
+/amoy-test-wallet-funding.json
+/migration_inventory.json
+/restore_drill_evidence.json
+/sandbox-deployment-addresses*.json
